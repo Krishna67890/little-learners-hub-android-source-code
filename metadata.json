@@ -1,0 +1,8 @@
+{
+  "name": "Little Learners Hub",
+  "description": "Complete trilingual (English, Hindi, Marathi) learning platform for Nursery, LKG, UKG, Class 1, Class 2, and Class 3 featuring first-launch learner onboarding, Class Selection dashboards, Buddy mascot, dedicated Hindi & Marathi Barakhadi, 5-subject Primary Academies, interactive games, assessments, Discovery Worlds, and Creative Art Studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Little Learners Hub</string>
+    <string name="home_welcome_title">Welcome to Little Learners Hub!</string>
+    <string name="home_welcome_subtitle">Learning adventure for Nursery, LKG, UKG, Class 1, Class 2 &amp; Class 3</string>
+    <string name="age_group_label">Select Learning Level:</string>
+    <string name="featured_title">Today\'s Featured Activity</string>
+    <string name="featured_card_title">Letter Tracing</string>
+    <string name="featured_card_desc">Practice writing letters with Buddy\'s fun animations!</string>
+    <string name="start_now">Start Now</string>
+    <string name="about_contact_email">krishnaajaysing.patil@matoshri.edu.in</string>
+</resources>

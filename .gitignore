@@ -1,0 +1,37 @@
+# Built application files
+*.apk
+*.aab
+*.ap_
+*.dex
+*.class
+
+# Directory build outputs
+/build/
+/app/build/
+/*/build/
+.gradle/
+.externalNativeBuild/
+.cxx/
+/captures/
+
+# Local configuration files
+/local.properties
+*.log
+
+# Keystores & Signing
+*.keystore
+*.jks
+debug.keystore
+
+# IDE and Project files
+.idea/
+*.iml
+*/*.iml
+.artifacts/
+.navigation/
+
+# OS / System generated files
+.DS_Store
+Thumbs.db
+*~
+*.swp
