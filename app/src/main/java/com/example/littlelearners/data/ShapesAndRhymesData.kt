@@ -38,10 +38,13 @@ data class ShapesQuizQuestion(
 data class RhymeItem(
     val id: String,
     val title: String,
+    val language: String, // "en", "hi", "mr"
+    val category: String, // "Animals", "Numbers", "Nature", "Habits", "Bedtime", "Phonics", "Fruits"
     val lyrics: List<String>,
     val color: Color,
     val emoji: String,
-    val durationSec: Int
+    val durationSec: Int,
+    val isFavorite: Boolean = false
 )
 
 object ShapesAndRhymesData {
@@ -95,9 +98,12 @@ object ShapesAndRhymesData {
     )
 
     val rhymes = listOf(
+        // --- English Rhymes ---
         RhymeItem(
             id = "twinkle",
             title = "Twinkle Twinkle Little Star",
+            language = "en",
+            category = "Bedtime",
             lyrics = listOf(
                 "Twinkle, twinkle, little star,",
                 "How I wonder what you are!",
@@ -113,6 +119,8 @@ object ShapesAndRhymesData {
         RhymeItem(
             id = "baabaa",
             title = "Baa Baa Black Sheep",
+            language = "en",
+            category = "Animals",
             lyrics = listOf(
                 "Baa, baa, black sheep,",
                 "Have you any wool?",
@@ -130,6 +138,8 @@ object ShapesAndRhymesData {
         RhymeItem(
             id = "humpty",
             title = "Humpty Dumpty",
+            language = "en",
+            category = "Habits",
             lyrics = listOf(
                 "Humpty Dumpty sat on a wall,",
                 "Humpty Dumpty had a great fall.",
@@ -144,6 +154,8 @@ object ShapesAndRhymesData {
         RhymeItem(
             id = "jackjill",
             title = "Jack and Jill",
+            language = "en",
+            category = "Nature",
             lyrics = listOf(
                 "Jack and Jill went up the hill",
                 "To fetch a pail of water.",
@@ -157,6 +169,8 @@ object ShapesAndRhymesData {
         RhymeItem(
             id = "itsybitsy",
             title = "Itsy Bitsy Spider",
+            language = "en",
+            category = "Animals",
             lyrics = listOf(
                 "The itsy bitsy spider climbed up the water spout.",
                 "Down came the rain and washed the spider out.",
@@ -170,6 +184,8 @@ object ShapesAndRhymesData {
         RhymeItem(
             id = "hickory",
             title = "Hickory Dickory Dock",
+            language = "en",
+            category = "Numbers",
             lyrics = listOf(
                 "Hickory dickory dock,",
                 "The mouse ran up the clock.",
@@ -179,6 +195,355 @@ object ShapesAndRhymesData {
             ),
             color = Color(0xFF8E44AD),
             emoji = "🕰️",
+            durationSec = 18
+        ),
+        RhymeItem(
+            id = "oldmacdonald",
+            title = "Old MacDonald Had a Farm",
+            language = "en",
+            category = "Animals",
+            lyrics = listOf(
+                "Old MacDonald had a farm, E-I-E-I-O!",
+                "And on his farm he had a cow, E-I-E-I-O!",
+                "With a moo moo here, and a moo moo there,",
+                "Here a moo, there a moo, everywhere a moo moo!",
+                "Old MacDonald had a farm, E-I-E-I-O!"
+            ),
+            color = Color(0xFF4CAF50),
+            emoji = "🐄",
+            durationSec = 28
+        ),
+        RhymeItem(
+            id = "wheelsbus",
+            title = "The Wheels on the Bus",
+            language = "en",
+            category = "Phonics",
+            lyrics = listOf(
+                "The wheels on the bus go round and round,",
+                "Round and round, round and round.",
+                "The wheels on the bus go round and round,",
+                "All through the town!"
+            ),
+            color = Color(0xFF00BCD4),
+            emoji = "🚌",
+            durationSec = 24
+        ),
+        RhymeItem(
+            id = "fiveducks",
+            title = "Five Little Ducks",
+            language = "en",
+            category = "Numbers",
+            lyrics = listOf(
+                "Five little ducks went out one day,",
+                "Over the hill and far away.",
+                "Mother duck said, 'Quack, quack, quack, quack,'",
+                "But only four little ducks came back!"
+            ),
+            color = Color(0xFFFF9800),
+            emoji = "🦆",
+            durationSec = 26
+        ),
+        RhymeItem(
+            id = "headshoulders",
+            title = "Head, Shoulders, Knees and Toes",
+            language = "en",
+            category = "Habits",
+            lyrics = listOf(
+                "Head, shoulders, knees and toes, knees and toes!",
+                "Head, shoulders, knees and toes, knees and toes!",
+                "And eyes and ears and mouth and nose,",
+                "Head, shoulders, knees and toes, knees and toes!"
+            ),
+            color = Color(0xFFE91E63),
+            emoji = "🙋‍♂️",
+            durationSec = 20
+        ),
+
+        // --- Hindi Rhymes (हिंदी बाल कविताएँ) ---
+        RhymeItem(
+            id = "machhli_jal",
+            title = "मछली जल की रानी है",
+            language = "hi",
+            category = "Animals",
+            lyrics = listOf(
+                "मछली जल की रानी है,",
+                "जीवन उसका पानी है।",
+                "हाथ लगाओ तो डर जाएगी,",
+                "बाहर निकालो तो मर जाएगी।",
+                "पानी में डालो तैर जाएगी!"
+            ),
+            color = Color(0xFF0288D1),
+            emoji = "🐟",
+            durationSec = 22
+        ),
+        RhymeItem(
+            id = "nani_morni",
+            title = "नानी तेरी मोरनी को मोर ले गए",
+            language = "hi",
+            category = "Nature",
+            lyrics = listOf(
+                "नानी तेरी मोरनी को मोर ले गए,",
+                "बाकी जो बचा था काले चोर ले गए!",
+                "खाके पीके मोटे होके चोर बैठे रेल में,",
+                "चोरों वाला डिब्बा पहुँचा सीधे जेल में!"
+            ),
+            color = Color(0xFF7B1FA2),
+            emoji = "🦚",
+            durationSec = 28
+        ),
+        RhymeItem(
+            id = "chanda_mama",
+            title = "चंदा मामा दूर के",
+            language = "hi",
+            category = "Bedtime",
+            lyrics = listOf(
+                "चंदा मामा दूर के,",
+                "पुए पकाएँ बूर के।",
+                "आप खाएँ थाली में,",
+                "मुन्ने को दें प्याली में।",
+                "प्याली गई टूट, मुन्ना गया रूठ!",
+                "लाएँगे नई प्यालियाँ, बजाओ मीठी तालियाँ!"
+            ),
+            color = Color(0xFF5C6BC0),
+            emoji = "🌙",
+            durationSec = 30
+        ),
+        RhymeItem(
+            id = "hathi_raja",
+            title = "हाथी राजा कहाँ चले",
+            language = "hi",
+            category = "Animals",
+            lyrics = listOf(
+                "हाथी राजा कहाँ चले,",
+                "सूँड हिलाकर कहाँ चले?",
+                "मेरे घर भी आओ ना,",
+                "हलवा पूरी खाओ ना!",
+                "आओ बैठो कुर्सी पर,",
+                "कुर्सी बोली चटपट चटपट!"
+            ),
+            color = Color(0xFF388E3C),
+            emoji = "🐘",
+            durationSec = 24
+        ),
+        RhymeItem(
+            id = "titli_rani",
+            title = "तितली रानी तितली रानी",
+            language = "hi",
+            category = "Nature",
+            lyrics = listOf(
+                "तितली रानी, तितली रानी,",
+                "इतने सुंदर पंख कहाँ से लाई?",
+                "क्या तुम कोई परी देश की राजकुमारी हो?",
+                "फूलों पर मँडराती हो, सबको खुश कर जाती हो!"
+            ),
+            color = Color(0xFFEC407A),
+            emoji = "🦋",
+            durationSec = 22
+        ),
+        RhymeItem(
+            id = "barish_aai",
+            title = "बारिश आई छम छम छम",
+            language = "hi",
+            category = "Nature",
+            lyrics = listOf(
+                "बारिश आई छम छम छम,",
+                "छाता लेकर निकले हम!",
+                "पैर फिसल गया गिर गए हम,",
+                "नीचे छाता ऊपर हम!"
+            ),
+            color = Color(0xFF00ACC1),
+            emoji = "☔",
+            durationSec = 18
+        ),
+        RhymeItem(
+            id = "ek_do_teen_ginti",
+            title = "एक दो तीन चार गिनती",
+            language = "hi",
+            category = "Numbers",
+            lyrics = listOf(
+                "एक दो तीन चार, आओ मिलकर करें प्यार।",
+                "पाँच छह सात आठ, रोज़ पढ़ें अपना पाठ।",
+                "नौ और दस, हो गई गिनती बस!"
+            ),
+            color = Color(0xFFFB8C00),
+            emoji = "🔢",
+            durationSec = 20
+        ),
+        RhymeItem(
+            id = "aaha_tamatar",
+            title = "आहा टमाटर बड़ा मजेदार",
+            language = "hi",
+            category = "Fruits",
+            lyrics = listOf(
+                "आहा टमाटर बड़ा मजेदार, वाह टमाटर बड़ा मजेदार!",
+                "एक दिन इसको चूहे ने खाया, बिल्लियों को भी मार भगाया!",
+                "आहा टमाटर बड़ा मजेदार!"
+            ),
+            color = Color(0xFFE53935),
+            emoji = "🍅",
+            durationSec = 20
+        ),
+        RhymeItem(
+            id = "aalu_kachalu",
+            title = "आलू कचालू बेटा कहाँ गए थे",
+            language = "hi",
+            category = "Fruits",
+            lyrics = listOf(
+                "आलू कचालू बेटा कहाँ गए थे?",
+                "बैंगन की टोकरी में सो रहे थे।",
+                "बैंगन ने लात मारी रो रहे थे,",
+                "मम्मी ने प्यार किया हँस रहे थे!"
+            ),
+            color = Color(0xFF8D6E63),
+            emoji = "🥔",
+            durationSec = 22
+        ),
+
+        // --- Marathi Rhymes (मराठी बालगीते) ---
+        RhymeItem(
+            id = "ye_re_pavsa",
+            title = "ये रे ये रे पावसा",
+            language = "mr",
+            category = "Nature",
+            lyrics = listOf(
+                "ये रे ये रे पावसा,",
+                "तुला देतो पैसा।",
+                "पैसा झाला खोटा,",
+                "पाऊस आला मोठा!",
+                "ये ग ये ग सरी,",
+                "माझे मडके भरी!"
+            ),
+            color = Color(0xFF0288D1),
+            emoji = "🌧️",
+            durationSec = 20
+        ),
+        RhymeItem(
+            id = "chandoba_bhaglas_ka",
+            title = "चांदोबा चांदोबा भागलास का?",
+            language = "mr",
+            category = "Bedtime",
+            lyrics = listOf(
+                "चांदोबा चांदोबा भागलास का?",
+                "निंबोणीच्या झाडामागे लपलास का?",
+                "निंबोणीचे झाड गोड लिंबाचे,",
+                "माझ्या बाळाला डोळे झोपेचे!"
+            ),
+            color = Color(0xFF3F51B5),
+            emoji = "🌙",
+            durationSec = 24
+        ),
+        RhymeItem(
+            id = "atak_matak",
+            title = "अटक मटक चवळी चटक",
+            language = "mr",
+            category = "Habits",
+            lyrics = listOf(
+                "अटक मटक चवळी चटक,",
+                "चवळी लागली गोड गोड।",
+                "बाळाला आवडते शेव आणि चिवडा,",
+                "छान छान गाणी गाऊया!"
+            ),
+            color = Color(0xFF8E24AA),
+            emoji = "🥣",
+            durationSec = 18
+        ),
+        RhymeItem(
+            id = "sasa_kasav",
+            title = "ससा आणि कासव",
+            language = "mr",
+            category = "Animals",
+            lyrics = listOf(
+                "ससा पळाला वेगाने शर्यतीत,",
+                "कासव चालले हळूहळू शिस्तीत।",
+                "ससा झोपला वाटेत झाडाखाली,",
+                "कासवाने जिंकली शर्यत छान!"
+            ),
+            color = Color(0xFF4CAF50),
+            emoji = "🐇🐢",
+            durationSec = 25
+        ),
+        RhymeItem(
+            id = "nach_re_mora",
+            title = "नाच रे मोरा आंब्याच्या वनात",
+            language = "mr",
+            category = "Nature",
+            lyrics = listOf(
+                "नाच रे मोरा, आंब्याच्या वनात नाच रे मोरा!",
+                "ढग उपळले काळे काळे, सांडली पाणी हे पाणी।",
+                "फुलवून पिसारा नाच रे मोरा!"
+            ),
+            color = Color(0xFF009688),
+            emoji = "🦚",
+            durationSec = 26
+        ),
+        RhymeItem(
+            id = "mamachya_gavala",
+            title = "मामाच्या गावाला जाऊया",
+            language = "mr",
+            category = "Nature",
+            lyrics = listOf(
+                "झुक झुक आगगाडी मामाच्या गावाला जाऊया!",
+                "मामाचा गाव छान छान, खाऊया आंबे पिकलेले गोड।",
+                "आनंदाने बागडूया मामाच्या गावी!"
+            ),
+            color = Color(0xFFFF9800),
+            emoji = "🚂",
+            durationSec = 24
+        ),
+        RhymeItem(
+            id = "jhuk_jhuk_aagngadi",
+            title = "झुक झुक आगीनगाडी",
+            language = "mr",
+            category = "Phonics",
+            lyrics = listOf(
+                "झुक झुक आगीनगाडी धुरांच्या रेषा काढत धावे।",
+                "झाडे शेते मागे पळती, शिट्टी वाजवत गाडी धावे।",
+                "छुक छुक छुक छुक झुक झुक!"
+            ),
+            color = Color(0xFFE91E63),
+            emoji = "🚆",
+            durationSec = 22
+        ),
+        RhymeItem(
+            id = "lahan_majhi_bahuli",
+            title = "लहान माझी बाहुली",
+            language = "mr",
+            category = "Habits",
+            lyrics = listOf(
+                "लहान माझी बाहुली मोठी तिची सावली।",
+                "घालते छान पोलके, लावते छान टिकली।",
+                "हसते खेळते आनंदात!"
+            ),
+            color = Color(0xFFFF4081),
+            emoji = "🧸",
+            durationSec = 20
+        ),
+        RhymeItem(
+            id = "manjarala_ala_tap",
+            title = "मांजराला आला ताप",
+            language = "mr",
+            category = "Animals",
+            lyrics = listOf(
+                "मांजराला आला ताप, डॉक्टर आले धावत।",
+                "औषध दिले गोड गोड, मांजर पळाले म्याऊ म्याऊ!",
+                "म्याऊ म्याऊ म्याऊ म्याऊ!"
+            ),
+            color = Color(0xFF795548),
+            emoji = "🐱",
+            durationSec = 22
+        ),
+        RhymeItem(
+            id = "safarchand_lal_lal",
+            title = "सफरचंद लाल लाल",
+            language = "mr",
+            category = "Fruits",
+            lyrics = listOf(
+                "सफरचंद लाल लाल गोड गोड रसाळ,",
+                "रोज खाऊया एक सफरचंद ताजे ताजे।",
+                "आरोग्य राहील छान छान!"
+            ),
+            color = Color(0xFFD32F2F),
+            emoji = "🍎",
             durationSec = 18
         )
     )

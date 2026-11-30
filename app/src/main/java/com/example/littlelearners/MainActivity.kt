@@ -423,6 +423,7 @@ private fun LittleLearnersApp(
                                 titleLabel = "🎵 Nursery Rhymes",
                                 isSpeaking = isSpeaking,
                                 onSpeak = { text, rate, pitch -> viewModel.speak(text, rate = rate, pitch = pitch) },
+                                onSpeakLang = { text, lang, rate, pitch -> viewModel.speak(text, languageCode = lang, rate = rate, pitch = pitch) },
                                 onStopSpeak = viewModel::stopSpeaking,
                                 onMilestone = { viewModel.recordLearningMilestone("rhymes", 8) }
                             )
@@ -432,6 +433,7 @@ private fun LittleLearnersApp(
                                 titleLabel = "🎶 Kids Songs",
                                 isSpeaking = isSpeaking,
                                 onSpeak = { text, rate, pitch -> viewModel.speak(text, rate = rate, pitch = pitch) },
+                                onSpeakLang = { text, lang, rate, pitch -> viewModel.speak(text, languageCode = lang, rate = rate, pitch = pitch) },
                                 onStopSpeak = viewModel::stopSpeaking,
                                 onMilestone = { viewModel.recordLearningMilestone("rhymes", 8) }
                             )
@@ -451,6 +453,7 @@ private fun LittleLearnersApp(
                                 isSpeaking = isSpeaking,
                                 reducedMotion = hubState.reducedMotion,
                                 onSpeak = { text, rate, pitch -> viewModel.speak(text, rate = rate, pitch = pitch) },
+                                onSpeakLang = { text, lang, rate, pitch -> viewModel.speak(text, languageCode = lang, rate = rate, pitch = pitch) },
                                 onStopSpeak = viewModel::stopSpeaking,
                                 onPlaySuccess = { viewModel.audioManager.playSuccessTone() },
                                 onPlayError = { viewModel.audioManager.playErrorTone() }
